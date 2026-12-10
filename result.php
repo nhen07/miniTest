@@ -6,11 +6,14 @@ $method = $_POST['method'] ?? '';
 
 if ($method == 'visa') {
     $payment = new VisaPayment();
-} elseif ($method == 'momo') {
+} 
+elseif ($method == 'momo') {
     $payment = new MomoPayment();
-} elseif ($method == 'paypal') {
+} 
+elseif ($method == 'paypal') {
     $payment = new PaypalPayment();
-} else {
+} 
+else {
     $payment = null;
 }
 ?>
@@ -31,7 +34,8 @@ if ($method == 'visa') {
             <?php
             if ($payment != null) {
                 $payment->pay($amount);
-            } else {
+            } 
+            else {
                 echo "Vui lòng chọn phương thức thanh toán hợp lệ!";
             }
             ?>
